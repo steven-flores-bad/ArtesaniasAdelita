@@ -1,0 +1,170 @@
+:root{
+      --barber-dark:#983507; /* fondo principal */
+      --barber-accent:#c19a6b; /* dorado cuero/barber */
+    }
+    body{ background:#0b0e12; }
+    .navbar{ background:var(--barber-dark)!important; }
+    .sidebar{
+      width:260px; background:#0f1216; position:fixed; top:56px; bottom:0; left:0; overflow-y:auto;
+      border-right:1px solid rgba(255,255,255,.06);
+    }
+    .sidebar .nav-link{ color:#cfd3dc; }
+    .sidebar .nav-link.active,
+    .sidebar .nav-link:hover{ color:#fff; background:rgba(255,255,255,.06); }
+    .content{ margin-left:260px; padding:24px; }
+    .brand-accent{ color:var(--barber-accent); }
+    .card{ background:#12161b; color:#e8ecf3; border:1px solid rgba(255,255,255,.06); }
+    .btn-accent{ background:var(--barber-accent); border:none; color:#111; }
+    .btn-accent:hover{ filter:brightness(.95); }
+
+    
+    /* Ajustes para el toggle del sidebar (usa tu paleta) */
+#sidebar,
+.sidebar {
+  position: fixed;
+  top: 0;          /* <— antes estaba 56px */
+  left: 0;
+  height: 100vh;   /* ocupa el alto completo */
+  bottom: auto;    /* no hace falta si usas height */
+}
+
+.sidebar.hidden{
+  transform: translateX(-100%);
+}
+
+/* Contenido principal: por defecto deja margen para el sidebar */
+.content{
+  margin-left:260px;
+  padding:24px;
+  transition: margin-left 0.28s ease;
+}
+
+/* Cuando la sidebar está oculta, el contenido ocupa todo */
+.content.fullwidth{
+  margin-left: 0;
+}
+
+/* Botón (mantener tu estilo) */
+.btn-toggle-sidebar {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+
+/* Botón "tab" para abrir sidebar */
+#openSidebarBtn {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%); /* lo centra verticalmente */
+  z-index: 1150;
+  width: 40px;
+  height: 60px;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background: rgba(193,154,107,0.65); /* dorado cuero pero semi-transparente */
+  color: #111;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+  opacity: 0.7;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+#openSidebarBtn:hover {
+  background: rgba(193,154,107,0.9);
+  opacity: 1;
+}
+
+/* Icono dentro */
+#openSidebarBtn i {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #111;
+}
+
+/* Texto opcional (puedes quitarlo si no quieres "Menú") */
+#openSidebarBtn .label {
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: #111;
+}
+
+/* Ocultar cuando no corresponde */
+#openSidebarBtn.hidden { 
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* === Ajustes añadidos === */
+:root {
+  --sidebar-w: 260px;           /* ajusta si usas otro ancho */
+}
+
+/* Sidebar fijo, arriba y con prioridad de apilado */
+#sidebar,
+.sidebar {
+  position: fixed !important;
+  top: 0 !important;            /* antes podía estar 56px */
+  left: 0 !important;
+  height: 100vh !important;     /* ocupa todo el alto */
+  width: var(--sidebar-w) !important;
+  z-index: 2000 !important;     /* por encima del contenido/header */
+  transition: transform .2s ease;
+}
+
+/* Estados de colapso (si ya manejas la clase .collapsed en JS) */
+#sidebar.collapsed { transform: translateX(-100%); }
+#sidebar:not(.collapsed) { transform: translateX(0); }
+
+/* Empuja el contenido a la derecha cuando hay sidebar visible */
+body.with-sidebar main,
+body.with-sidebar #content,
+body.with-sidebar .page-wrapper,
+body.with-sidebar #appContent,
+body.with-sidebar #contentList {
+  margin-left: var(--sidebar-w);
+  transition: margin .2s ease;
+}
+
+/* Cuando el body tenga la clase que indica sidebar colapsado, vuelve a 0 */
+body.sidebar-collapsed main,
+body.sidebar-collapsed #content,
+body.sidebar-collapsed .page-wrapper,
+body.sidebar-collapsed #appContent,
+body.sidebar-collapsed #contentList {
+  margin-left: 0 !important;
+}
+
+/* Dropdown: muestra su contenido cuando el contenedor tenga .open */
+#sidebar .dropdown-content { display: none; }
+#sidebar .dropdown.open .dropdown-content { display: block; }
+
+/* Oculta el botón flotante viejo (si aún existe) */
+.menu-toggle { display: none !important; }
+
+/* Responsive: en pantallas chicas, no empujes el contenido por defecto */
+@media (max-width: 991.98px) {
+  body.with-sidebar main,
+  body.with-sidebar #content,
+  body.with-sidebar .page-wrapper,
+  body.with-sidebar #appContent,
+  body.with-sidebar #contentList {
+    margin-left: 0 !important;
+  }
+}
